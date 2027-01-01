@@ -27,7 +27,7 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px}
 h1{font-family:var(--f-display);font-weight:800;font-size:1.6rem;margin:0;letter-spacing:-.02em;display:flex;align-items:center;gap:10px}
 h1 svg{width:28px;height:28px;flex:none}
 h2{font-family:var(--f-display);font-weight:600;font-size:1.05rem;margin:0}
-.label{font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:600}
+.label{font-size:.75rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:600}
 .num{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
 .summary{background:linear-gradient(135deg,var(--t1),var(--t2) 60%,var(--t3));color:var(--ink);border:1px solid var(--line);border-radius:20px;padding:20px;display:grid;gap:14px}
 .summary .label{color:var(--muted)}
@@ -47,7 +47,7 @@ h2{font-family:var(--f-display);font-weight:600;font-size:1.05rem;margin:0}
 .seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
 .list{list-style:none;margin:0;padding:0;background:var(--surface);border:1px solid var(--line);border-radius:16px}
 .list>li{border-bottom:1px solid var(--line)}
-.cat{display:inline-block;font-size:.72rem;font-weight:600;padding:1px 7px;border-radius:6px;margin-right:4px}
+.cat{display:inline-block;font-size:.75rem;font-weight:600;padding:1px 7px;border-radius:6px;margin-right:4px}
 .list>li:last-child{border-bottom:0}
 .row{display:grid;grid-template-columns:40px 1fr auto;gap:12px;align-items:center;padding:14px;width:100%;background:none;border:0;color:inherit;font:inherit;text-align:left;cursor:pointer}
 .row:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
@@ -56,7 +56,7 @@ h2{font-family:var(--f-display);font-weight:600;font-size:1.05rem;margin:0}
 .meta strong{display:block;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .meta span{font-size:.82rem;color:var(--muted)}
 .price{text-align:right;display:grid;gap:3px;justify-items:end}
-.pill{font-size:.7rem;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--ok-bg);color:var(--ok);white-space:nowrap}
+.pill{font-size:.75rem;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--ok-bg);color:var(--ok);white-space:nowrap}
 .pill.trial{background:var(--warn-bg);color:var(--warn)}
 .pill.soon{background:var(--danger-bg);color:var(--danger)}
 .detail{padding:0 14px 16px 66px;display:grid;gap:10px;font-size:.9rem}
@@ -107,7 +107,7 @@ summary{cursor:pointer;font-weight:600;padding:12px 0;list-style:none;display:fl
 summary::after{content:"+";color:var(--accent);font-size:1.2rem;line-height:1}
 details[open] summary::after{content:"\2212"}
 details p{margin:0 0 14px;color:var(--muted)}
-.qcat{font-size:.7rem;font-weight:600;color:var(--accent);text-transform:uppercase;letter-spacing:.08em}
+.qcat{font-size:.75rem;font-weight:600;color:var(--accent);text-transform:uppercase;letter-spacing:.08em}
 .contact{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;display:grid;gap:8px}
 .contact p{margin:0;color:var(--muted)}
 .copyrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
@@ -159,19 +159,20 @@ button,summary,select{touch-action:manipulation}
 input,select{font-size:16px;min-height:44px}
 .btn{min-height:44px}
 .link{min-height:44px;padding:4px 8px;white-space:nowrap}
-.seg button{min-height:40px;padding:6px 14px}
+.seg button{min-height:44px;padding:6px 14px}
 .check{min-height:44px}
 .check input{width:20px;height:20px;flex:none}
 .tabs button{min-height:48px}
 summary{min-height:44px}
 .sheet{padding-bottom:0;overscroll-behavior:contain}
+@media (hover:none){body:has(.scrim){overflow:hidden}}
 .sheet .actions{position:sticky;bottom:0;background:var(--surface);border-top:1px solid var(--line);padding:12px 0 calc(14px + env(safe-area-inset-bottom,0px))}
 .perks span{font-size:.75rem;padding:4px 10px}
 
 /* Short screens (phones in landscape): compact tab bar, more room for content. */
 @media (max-height:480px){
   .tabs{padding-top:4px;padding-bottom:calc(4px + env(safe-area-inset-bottom,0px))}
-  .tabs button{grid-auto-flow:column;align-items:center;gap:8px;min-height:40px}
+  .tabs button{grid-auto-flow:column;align-items:center;gap:8px;min-height:44px}
   .wrap{padding-bottom:calc(64px + env(safe-area-inset-bottom,0px))}
   .sheet{max-height:100%}
 }
@@ -188,3 +189,17 @@ header{flex-wrap:wrap}
 .signout-confirm{flex-basis:100%;background:var(--danger-bg);border:1px solid color-mix(in srgb,var(--danger) 30%,transparent);border-radius:12px;padding:12px 14px;display:grid;gap:10px}
 .signout-confirm p{margin:0;font-size:.92rem}
 .copyrow a.num{color:var(--accent)}
+
+/* Terms and Privacy pages */
+/* Padding grows the tap area; the matching negative margin keeps the text where it was. */
+.link.inline{min-height:0;padding:13px 4px;margin:-13px -4px;font:inherit;font-weight:600;text-decoration:underline;text-underline-offset:2px}
+.check .link.inline{display:inline}
+.legal{display:grid;gap:18px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px}
+.legal .updated{margin:0;font-size:.8rem;color:var(--muted)}
+.legal section{display:grid;gap:8px}
+.legal h2{font-size:1.05rem}
+.legal p{margin:0}
+.legal ul{margin:0;padding-left:20px;display:grid;gap:6px}
+.legal a{color:var(--accent)}
+.legalpage .btn{justify-self:start}
+.legallinks{margin:0}
